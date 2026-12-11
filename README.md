@@ -105,8 +105,30 @@ S -> aSb | ε
 | `conversor.py`     | construção do AP a partir da GLC                           |
 | `visualizacao.py`  | desenho do AP (DOT/SVG)                                    |
 | `main.py`          | interface de linha de comando                              |
+| `gerar_passos.py`  | exporta GLC, AP, passos e simulações para `web/dados/`     |
 | `exemplos/`        | gramáticas de entrada                                      |
 | `tests/`           | testes do parser e de equivalência entre GLC e AP          |
+| `web/`             | interface web passo a passo (React + Vite + TypeScript)    |
+
+### Interface web
+
+A interface mostra a construção passo a passo: a gramática com a produção
+atual destacada, o AP ganhando uma transição por passo, a explicação de cada
+passo e a tabela de transições com a origem de cada uma. No fim da página,
+um campo testa uma cadeia e mostra a pilha evoluindo até ficar vazia.
+
+O front-end **não reimplementa o algoritmo**: tudo vem dos JSONs que o
+`gerar_passos.py` grava em `web/dados/`, um por exemplo:
+
+- `glc`: símbolo inicial, não-terminais, terminais e produções;
+- `ap`: o AP no mesmo formato de `main.py` (`saida/*_ap.json`);
+- `passos`: o AP vazio, depois uma transição por passo, na ordem da tabela de
+  `conversor.converter`, com a produção ou o terminal de onde veio, e um
+  resumo no fim;
+- `simulacao`: para cada cadeia até um tamanho máximo, se o AP aceita e, se
+  aceita, o caminho mais curto (configurações estado/posição/pilha). O
+  caminho é calculado com a mesma busca de `AP.aceita` e conferido com ela e
+  com `GLC.linguagem`.
 
 ## Uso
 
@@ -128,6 +150,25 @@ a equivalência com todas as cadeias até o tamanho 6. Opções:
 
 Para testar a cadeia vazia, use `-c ""`.
 
+### Interface web
+
+Requisitos: Node.js 18 ou mais novo.
+
+```bash
+python gerar_passos.py
+cd web
+npm install
+npm run dev
+```
+
+O `gerar_passos.py` regrava `web/dados/` a partir de `exemplos/*.json`; rode-o
+de novo depois de mudar um exemplo (ou use `npm run dados` dentro de `web/`).
+O `npm run dev` mostra o endereço local da interface. Para gerar uma versão
+estática em `web/dist/`, use `npm run build`.
+
+Teclado: ← e → mudam de passo, Home e End vão ao primeiro e ao último, e o
+espaço reproduz ou pausa.
+
 ## Testes
 
 ```bash
@@ -139,6 +180,17 @@ e a equivalência entre GLC e AP nos exemplos e em 200 gramáticas aleatórias.
 A equivalência usa um gabarito que não depende do AP: `GLC.linguagem` calcula,
 por ponto fixo, todas as cadeias curtas que cada não-terminal gera.
 
+Os testes da interface ficam em `web/`:
+
+```bash
+cd web
+npm test
+```
+
+O Vitest confere que os passos exportados reconstroem exatamente o AP do
+Python, que cada produção e cada terminal viram uma transição só, e que cada
+caminho de aceitação segue as transições do AP.
+
 ## Uso de ferramentas baseadas em LLMs
 
 O `parser.py` foi escrito pelo grupo, e o grupo definiu a construção GLC → AP
@@ -148,6 +200,8 @@ Usamos LLMs para:
 
 - Implementar as classes GLC e AP, o conversor, a simulação e a linha de
   comando, a partir da estrutura do nosso projeto anterior (afn2afd)
+- Escrever a interface web e o `gerar_passos.py`, no mesmo modelo da
+  interface do afn2afd
 - Gerar os testes e os exemplos de entrada
 
 Todo o código gerado foi revisado e testado pelo grupo.
