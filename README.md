@@ -209,5 +209,7 @@ Todo o código gerado foi revisado e testado pelo grupo.
 ## Autores
 
 | Aluno | Matrícula |
-|-------|-----------|
-|       |           |
+|--------|-----------|
+| LARISSA VILASBOAS GONDIM | 20250017317 |
+| LAURA MORAIS TINE DE OLIVEIRA | 20250017335 |
+| MARIA LUIZA UCHOA CAVALCANTI | 20250018118 |
