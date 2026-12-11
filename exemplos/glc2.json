@@ -1,0 +1,7 @@
+{
+  "descricao": "Parênteses balanceados (S -> SS faz a pilha crescer)",
+  "inicial": "S",
+  "producoes": {
+    "S": ["SS", "(S)", "ε"]
+  }
+}

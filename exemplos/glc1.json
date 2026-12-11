@@ -1,0 +1,7 @@
+{
+  "descricao": "aⁿbⁿ: mesmo número de a e de b, os a antes (tem ε)",
+  "inicial": "S",
+  "producoes": {
+    "S": ["aSb", "ε"]
+  }
+}
