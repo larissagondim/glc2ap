@@ -198,10 +198,8 @@ e o formato de entrada.
 
 Usamos LLMs para:
 
-- Implementar as classes GLC e AP, o conversor, a simulação e a linha de
-  comando, a partir da estrutura do nosso projeto anterior (afn2afd)
-- Escrever a interface web e o `gerar_passos.py`, no mesmo modelo da
-  interface do afn2afd
+- Revisão de código
+- Escrever a interface web e o `gerar_passos.py`
 - Gerar os testes e os exemplos de entrada
 
 Todo o código gerado foi revisado e testado pelo grupo.
