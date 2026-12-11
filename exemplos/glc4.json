@@ -1,0 +1,7 @@
+{
+  "descricao": "Palíndromos sobre {a, b}",
+  "inicial": "P",
+  "producoes": {
+    "P": ["aPa", "bPb", "a", "b", "ε"]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "descricao": "Expressões com + e * (recursão à esquerda, vários não-terminais)",
+  "inicial": "E",
+  "producoes": {
+    "E": ["E+T", "T"],
+    "T": ["T*F", "F"],
+    "F": ["(E)", "a"]
+  }
+}
