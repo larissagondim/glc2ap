@@ -7,7 +7,9 @@ def parse_alternativa(texto):
         return []
     # cada símbolo é um caractere
     # ignora espaços internos como em 'a S b'
-    return [c for c in texto if not c.isspace()]
+    # ε no meio de uma alternativa não muda nada (aεb = ab), então 'ε' e 'e'
+    # nunca viram terminais
+    return [c for c in texto if not c.isspace() and c not in EPSILON]
 
 def parse_gramatica(texto):
     # devolve (inicial, producoes, nao_terminais, terminais).

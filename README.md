@@ -26,6 +26,18 @@ com `S`:
 - **Aceitação:** a cadeia é aceita se o AP consegue lê-la toda e terminar com a
   pilha vazia.
 
+### Diferença para a construção do Sipser
+
+O Sipser (Seção 2.2, Lema 2.21) usa três estados principais (q_start, q_loop
+e q_accept), coloca `$` no fundo da pilha e aceita por **estado final**: o AP
+empilha `$S`, simula a derivação em q_loop e, quando vê `$` no topo, vai para
+q_accept. Aqui usamos a variante do Hopcroft/Ullman, com um estado só e
+aceitação por **pilha vazia**. As transições de produção e de terminal são as
+mesmas nas duas; só muda como o fim da derivação é detectado. Os dois modos de
+aceitação reconhecem as mesmas linguagens, e dá para converter um no outro
+(empilhar `$` no início e trocar "pilha vazia" por "ver `$` e ir para
+q_accept").
+
 A pilha é representada como string, com o topo na primeira posição: empilhar
 `aSb` deixa `a` no topo. Assim, o AP reproduz uma derivação mais à esquerda da
 gramática.
@@ -79,7 +91,8 @@ S -> aSb | ε
 - Os **não-terminais** são os símbolos que aparecem do lado esquerdo de alguma
   produção. Todo o resto é terminal.
 - ε pode ser escrito como `ε`, `e` ou deixado vazio. Por isso, `e` não pode
-  ser usado como terminal.
+  ser usado como terminal: dentro de uma alternativa, `ε` e `e` são
+  descartados (`aeb` é lido como `ab`, já que aεb = ab).
 - No JSON, `"inicial"` é opcional. Sem ele, e no formato de texto, o símbolo
   inicial é o primeiro não-terminal listado.
 - Um mesmo não-terminal pode aparecer em várias linhas: as alternativas são
@@ -165,6 +178,11 @@ O `gerar_passos.py` regrava `web/dados/` a partir de `exemplos/*.json`; rode-o
 de novo depois de mudar um exemplo (ou use `npm run dados` dentro de `web/`).
 O `npm run dev` mostra o endereço local da interface. Para gerar uma versão
 estática em `web/dist/`, use `npm run build`.
+
+A interface só mostra os exemplos de `exemplos/*.json` já processados pelo
+`gerar_passos.py`, e o testador de cadeias só aceita cadeias até o tamanho
+pré-calculado. Para uma gramática nova, crie o JSON em `exemplos/` e rode o
+`gerar_passos.py` de novo, ou use o `main.py` direto.
 
 Teclado: ← e → mudam de passo, Home e End vão ao primeiro e ao último, e o
 espaço reproduz ou pausa.
